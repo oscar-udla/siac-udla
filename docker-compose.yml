@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  # ─── Base de datos PostgreSQL ───────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ─── Aplicación Node.js / Express ──────────────────────────────────
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      PORT: ${PORT}
+      VIRTUAL_HOST: siac.puelolabs.cl
+      VIRTUAL_PORT: 3000
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./uploads:/app/uploads
+    env_file:
+      - .env
+    networks:
+      - default
+      - nginx-proxy
+
+  # ─── pgAdmin 4 para administración visual de la BD ─────────────────
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@siac.cl
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      VIRTUAL_HOST: pgadmin-siac.puelolabs.cl
+      VIRTUAL_PORT: 80
+      PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION: False
+      PGADMIN_CONFIG_PROXY_X_PROTO_COUNT: 1
+      PGADMIN_CONFIG_PROXY_X_HOST_COUNT: 1
+      PGADMIN_CONFIG_PROXY_X_FOR_COUNT: 1
+      PGADMIN_CONFIG_PROXY_X_PORT_COUNT: 0
+      PGADMIN_CONFIG_SESSION_COOKIE_SECURE: True
+      PGADMIN_CONFIG_WTF_CSRF_SSL_STRICT: False
+    depends_on:
+      - db
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./session.py:/pgadmin4/pgadmin/utils/session.py
+    networks:
+      - default
+      - nginx-proxy
+
+
+volumes:
+  pgdata:
+  pgadmin_data:
+
+networks:
+  nginx-proxy:
+    external: true
+

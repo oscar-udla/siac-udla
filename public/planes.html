@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planes de Mejora — SIAC ESTP</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ═══════ Botón hamburguesa (móvil) ═══════ -->
+  <button class="hamburger" aria-label="Abrir menú">☰</button>
+  <div class="sidebar-overlay"></div>
+
+  <!-- ═══════ Sidebar ═══════ -->
+  <aside class="sidebar">
+    <div class="sidebar__logo">
+      <div class="sidebar__logo-icon">SC</div>
+      <div class="sidebar__logo-text">
+        <strong>SIAC ESTP</strong>
+        <span>Aseguramiento de Calidad</span>
+      </div>
+    </div>
+
+    <nav class="sidebar__nav">
+      <div class="sidebar__section-label">Principal</div>
+      <a href="index.html" class="sidebar__link">
+        <span class="sidebar__link-icon">📊</span>
+        Dashboard
+      </a>
+      <a href="planes.html" class="sidebar__link active">
+        <span class="sidebar__link-icon">📋</span>
+        Planes de Mejora
+      </a>
+      <a href="evidencias.html" class="sidebar__link">
+        <span class="sidebar__link-icon">📁</span>
+        Evidencias
+      </a>
+
+      <div class="sidebar__section-label">Sistema</div>
+      <a href="#" class="sidebar__link">
+        <span class="sidebar__link-icon">👤</span>
+        Usuarios
+      </a>
+      <a href="#" class="sidebar__link">
+        <span class="sidebar__link-icon">⚙️</span>
+        Configuración
+      </a>
+    </nav>
+
+    <div class="sidebar__footer">
+      <span>SIAC ESTP v1.0</span>
+    </div>
+  </aside>
+
+  <!-- ═══════ Contenido principal ═══════ -->
+  <div class="main">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <h1 class="header__title">Planes de Mejora</h1>
+        <span class="header__breadcrumb">SIAC ESTP &rsaquo; Planes de Mejora</span>
+      </div>
+      <div class="header__actions">
+        <button class="btn btn--primary" id="btn-nuevo-plan">
+          <span>＋</span> Nuevo Plan
+        </button>
+      </div>
+    </header>
+
+    <!-- Contenido de la página -->
+    <main class="page-content">
+
+      <!-- ── Tabla de Planes ─────────────────────────── -->
+      <section class="section">
+        <div class="card">
+          <div class="card__header">
+            <h2 class="card__title">Listado de Planes</h2>
+          </div>
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Título</th>
+                  <th>Responsable</th>
+                  <th>Fecha Límite</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="table-planes">
+                <tr>
+                  <td colspan="6" class="table-empty">Cargando planes…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Detalle de Plan (se muestra al hacer clic en "Ver") ── -->
+      <section class="section hidden" id="plan-detail-section">
+        <div class="detail-section">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="detail-section__title" style="border:none; padding:0; margin:0;">
+              Detalle del Plan: <span id="detail-plan-titulo"></span>
+            </h3>
+            <button class="btn btn--ghost btn--sm" id="btn-close-detail">✕ Cerrar</button>
+          </div>
+
+          <!-- Info del plan -->
+          <div class="grid-2 mb-4">
+            <div>
+              <p class="text-sm"><strong>Descripción:</strong> <span id="detail-plan-desc"></span></p>
+              <p class="text-sm mt-4"><strong>Responsable:</strong> <span id="detail-plan-resp"></span></p>
+            </div>
+            <div>
+              <p class="text-sm"><strong>Fecha Límite:</strong> <span id="detail-plan-fecha"></span></p>
+              <p class="text-sm mt-4"><strong>Estado:</strong> <span id="detail-plan-estado"></span></p>
+            </div>
+          </div>
+
+          <!-- Acciones correctivas del plan -->
+          <h4 class="section__title mb-4">Acciones Correctivas</h4>
+          <div id="acciones-list">
+            <p class="text-muted text-sm">Cargando acciones…</p>
+          </div>
+
+          <!-- Formulario para agregar acción correctiva -->
+          <div class="card mt-6" style="background: #fff;">
+            <h4 class="card__title mb-4">Agregar Acción Correctiva</h4>
+            <form id="form-accion">
+              <div class="form-group">
+                <label class="form-label">Descripción <span class="required">*</span></label>
+                <textarea class="form-control" id="accion-desc" placeholder="Describa la acción correctiva…" rows="2"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Fecha Inicio <span class="required">*</span></label>
+                  <input type="date" class="form-control" id="accion-fecha-inicio" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Fecha Fin <span class="required">*</span></label>
+                  <input type="date" class="form-control" id="accion-fecha-fin" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary btn--sm">Agregar Acción</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══════ Modal: Nuevo/Editar Plan ═══════ -->
+  <div class="modal-overlay" id="modal-plan">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title" id="modal-plan-title">Nuevo Plan de Mejora</h3>
+        <button class="modal__close" id="modal-plan-close">✕</button>
+      </div>
+      <div class="modal__body">
+        <form id="form-plan">
+          <div class="form-group">
+            <label class="form-label">Título <span class="required">*</span></label>
+            <input type="text" class="form-control" id="plan-titulo" placeholder="Ej: Mejorar tasa de aprobación…" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descripción</label>
+            <textarea class="form-control" id="plan-descripcion" placeholder="Descripción detallada del plan…" rows="3"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Fecha Límite <span class="required">*</span></label>
+              <input type="date" class="form-control" id="plan-fecha-limite" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estado</label>
+              <select class="form-control" id="plan-estado">
+                <option value="Abierta">Abierta</option>
+                <option value="En Proceso">En Proceso</option>
+                <option value="Cerrada">Cerrada</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Responsable <span class="required">*</span></label>
+            <select class="form-control" id="plan-responsable">
+              <option value="">Seleccione un responsable…</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--outline" id="modal-plan-cancel">Cancelar</button>
+        <button class="btn btn--primary" id="modal-plan-save">Guardar Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ Modal: Editar Estado ═══════ -->
+  <div class="modal-overlay" id="modal-estado">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal__header">
+        <h3 class="modal__title">Cambiar Estado</h3>
+        <button class="modal__close" id="modal-estado-close">✕</button>
+      </div>
+      <div class="modal__body">
+        <div class="form-group">
+          <label class="form-label">Nuevo Estado</label>
+          <select class="form-control" id="edit-estado-select">
+            <option value="Abierta">Abierta</option>
+            <option value="En Proceso">En Proceso</option>
+            <option value="Cerrada">Cerrada</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--outline" id="modal-estado-cancel">Cancelar</button>
+        <button class="btn btn--primary" id="modal-estado-save">Actualizar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/planes.js"></script>
+</body>
+</html>

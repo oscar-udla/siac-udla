@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidencias — SIAC ESTP</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ═══════ Botón hamburguesa (móvil) ═══════ -->
+  <button class="hamburger" aria-label="Abrir menú">☰</button>
+  <div class="sidebar-overlay"></div>
+
+  <!-- ═══════ Sidebar ═══════ -->
+  <aside class="sidebar">
+    <div class="sidebar__logo">
+      <div class="sidebar__logo-icon">SC</div>
+      <div class="sidebar__logo-text">
+        <strong>SIAC ESTP</strong>
+        <span>Aseguramiento de Calidad</span>
+      </div>
+    </div>
+
+    <nav class="sidebar__nav">
+      <div class="sidebar__section-label">Principal</div>
+      <a href="index.html" class="sidebar__link">
+        <span class="sidebar__link-icon">📊</span>
+        Dashboard
+      </a>
+      <a href="planes.html" class="sidebar__link">
+        <span class="sidebar__link-icon">📋</span>
+        Planes de Mejora
+      </a>
+      <a href="evidencias.html" class="sidebar__link active">
+        <span class="sidebar__link-icon">📁</span>
+        Evidencias
+      </a>
+
+      <div class="sidebar__section-label">Sistema</div>
+      <a href="#" class="sidebar__link">
+        <span class="sidebar__link-icon">👤</span>
+        Usuarios
+      </a>
+      <a href="#" class="sidebar__link">
+        <span class="sidebar__link-icon">⚙️</span>
+        Configuración
+      </a>
+    </nav>
+
+    <div class="sidebar__footer">
+      <span>SIAC ESTP v1.0</span>
+    </div>
+  </aside>
+
+  <!-- ═══════ Contenido principal ═══════ -->
+  <div class="main">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <h1 class="header__title">Gestión de Evidencias Documentales</h1>
+        <span class="header__breadcrumb">SIAC ESTP &rsaquo; Evidencias</span>
+      </div>
+    </header>
+
+    <!-- Contenido de la página -->
+    <main class="page-content">
+
+      <!-- ── Zona de carga de archivos ───────────────── -->
+      <section class="section">
+        <div class="card">
+          <div class="card__header">
+            <h2 class="card__title">Subir Evidencia</h2>
+          </div>
+
+          <!-- Drag & Drop Zone -->
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone__icon">📂</div>
+            <div class="dropzone__text">Arrastra y suelta archivos aquí o haz clic para seleccionar</div>
+            <div class="dropzone__hint">Formatos: PDF, DOC, DOCX, XLS, XLSX — Máximo 20 MB</div>
+          </div>
+          <!-- Input oculto -->
+          <input type="file" id="file-input" accept=".pdf,.doc,.docx,.xls,.xlsx" class="hidden" />
+
+          <!-- Vista previa del archivo seleccionado -->
+          <div id="file-preview-container" class="hidden"></div>
+
+          <!-- Campos adicionales para la evidencia -->
+          <div class="mt-6">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Criterio CNA <span class="required">*</span></label>
+                <select class="form-control" id="ev-criterio">
+                  <option value="">Seleccione un criterio…</option>
+                  <option value="Propósitos Institucionales">Propósitos Institucionales</option>
+                  <option value="Gestión Estratégica">Gestión Estratégica</option>
+                  <option value="Docencia y Resultados">Docencia y Resultados</option>
+                  <option value="Vinculación con el Medio">Vinculación con el Medio</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Estándar CNA <span class="required">*</span></label>
+                <select class="form-control" id="ev-estandar">
+                  <option value="">Primero seleccione un criterio…</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subido por <span class="required">*</span></label>
+              <select class="form-control" id="ev-subido-por">
+                <option value="">Seleccione un usuario…</option>
+              </select>
+            </div>
+            <button class="btn btn--primary" id="btn-upload" disabled>
+              <span>⬆️</span> Subir Evidencia
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Tabla de evidencias cargadas ────────────── -->
+      <section class="section">
+        <div class="card">
+          <div class="card__header">
+            <h2 class="card__title">Evidencias Registradas</h2>
+          </div>
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Archivo</th>
+                  <th>Tipo</th>
+                  <th>Tamaño</th>
+                  <th>Criterio CNA</th>
+                  <th>Estándar CNA</th>
+                  <th>Subido por</th>
+                  <th>Fecha</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="table-evidencias">
+                <tr>
+                  <td colspan="8" class="table-empty">Cargando evidencias…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/evidencias.js"></script>
+</body>
+</html>

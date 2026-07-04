@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SIAC ESTP</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Chart.js desde CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ═══════ Botón hamburguesa (móvil) ═══════ -->
+  <button class="hamburger" aria-label="Abrir menú">☰</button>
+  <div class="sidebar-overlay"></div>
+
+  <!-- ═══════ Sidebar ═══════ -->
+  <aside class="sidebar">
+    <!-- Logo -->
+    <div class="sidebar__logo">
+      <div class="sidebar__logo-icon">SC</div>
+      <div class="sidebar__logo-text">
+        <strong>SIAC ESTP</strong>
+        <span>Aseguramiento de Calidad</span>
+      </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="sidebar__nav">
+      <div class="sidebar__section-label">Principal</div>
+      <a href="index.html" class="sidebar__link active">
+        <span class="sidebar__link-icon">📊</span>
+        Dashboard
+      </a>
+      <a href="planes.html" class="sidebar__link">
+        <span class="sidebar__link-icon">📋</span>
+        Planes de Mejora
+      </a>
+      <a href="evidencias.html" class="sidebar__link">
+        <span class="sidebar__link-icon">📁</span>
+        Evidencias
+      </a>
+
+      <div class="sidebar__section-label">Sistema</div>
+      <a href="#" class="sidebar__link">
+        <span class="sidebar__link-icon">👤</span>
+        Usuarios
+      </a>
+      <a href="#" class="sidebar__link">
+        <span class="sidebar__link-icon">⚙️</span>
+        Configuración
+      </a>
+    </nav>
+
+    <!-- Pie del sidebar -->
+    <div class="sidebar__footer">
+      <span>SIAC ESTP v1.0</span>
+    </div>
+  </aside>
+
+  <!-- ═══════ Contenido principal ═══════ -->
+  <div class="main">
+    <!-- Header superior -->
+    <header class="header">
+      <div>
+        <h1 class="header__title">Dashboard</h1>
+        <span class="header__breadcrumb">SIAC ESTP &rsaquo; Vista General</span>
+      </div>
+      <div class="header__actions">
+        <span class="text-sm text-muted" id="current-date"></span>
+      </div>
+    </header>
+
+    <!-- Contenido de la página -->
+    <main class="page-content">
+
+      <!-- ── Tarjetas de estadísticas ────────────────── -->
+      <section class="stats-grid" aria-label="Estadísticas generales">
+        <div class="stat-card stat-card--blue">
+          <div class="stat-card__info">
+            <div class="stat-card__label">Total Planes</div>
+            <div class="stat-card__value" id="stat-total-planes">0</div>
+          </div>
+          <div class="stat-card__icon">📋</div>
+        </div>
+
+        <div class="stat-card stat-card--green">
+          <div class="stat-card__info">
+            <div class="stat-card__label">Planes Cerrados</div>
+            <div class="stat-card__value" id="stat-planes-cerrados">0%</div>
+          </div>
+          <div class="stat-card__icon">✅</div>
+        </div>
+
+        <div class="stat-card stat-card--red">
+          <div class="stat-card__info">
+            <div class="stat-card__label">Planes Atrasados</div>
+            <div class="stat-card__value" id="stat-planes-atrasados">0</div>
+          </div>
+          <div class="stat-card__icon">🚨</div>
+        </div>
+
+        <div class="stat-card stat-card--cyan">
+          <div class="stat-card__info">
+            <div class="stat-card__label">Total Evidencias</div>
+            <div class="stat-card__value" id="stat-total-evidencias">0</div>
+          </div>
+          <div class="stat-card__icon">📁</div>
+        </div>
+      </section>
+
+      <!-- ── Gráficos principales ────────────────────── -->
+      <section class="grid-2">
+        <!-- Gráfico de barras: planes por estado -->
+        <div class="card">
+          <div class="card__header">
+            <h2 class="card__title">Planes por Estado</h2>
+          </div>
+          <div class="chart-container">
+            <canvas id="chart-planes-estado"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfico doughnut: persistencia primer año -->
+        <div class="card">
+          <div class="card__header">
+            <h2 class="card__title">Persistencia de Primer Año</h2>
+          </div>
+          <div class="chart-container">
+            <canvas id="chart-persistencia"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Planes Atrasados (tabla de alertas) ─────── -->
+      <section class="section">
+        <div class="section__header">
+          <h2 class="section__title">🚨 Planes Atrasados</h2>
+        </div>
+        <div class="card">
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Título</th>
+                  <th>Responsable</th>
+                  <th>Fecha Límite</th>
+                  <th>Estado</th>
+                  <th>Criticidad</th>
+                </tr>
+              </thead>
+              <tbody id="table-atrasados">
+                <tr>
+                  <td colspan="6" class="table-empty">Cargando datos…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Progresión Académica por Carrera ─────────── -->
+      <section class="section">
+        <div class="section__header">
+          <h2 class="section__title">Progresión Académica por Carrera</h2>
+        </div>
+        <div class="card">
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Carrera</th>
+                  <th>Matrícula</th>
+                  <th>Aprobación (%)</th>
+                  <th>Retención (%)</th>
+                  <th>Titulación (%)</th>
+                </tr>
+              </thead>
+              <tbody id="table-progresion">
+                <tr>
+                  <td colspan="5" class="table-empty">Cargando datos…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Evidencias por Criterio CNA ─────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <h2 class="section__title">Evidencias por Criterio CNA</h2>
+        </div>
+        <div class="card">
+          <div class="chart-container" style="height: 240px;">
+            <canvas id="chart-evidencias-cna"></canvas>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

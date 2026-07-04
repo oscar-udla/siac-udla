@@ -1,0 +1,30 @@
+{
+  "name": "siac-estp",
+  "version": "1.0.0",
+  "description": "Sistema Interno de Aseguramiento de la Calidad para Educación Superior Técnico Profesional",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": [
+    "siac",
+    "calidad",
+    "acreditación",
+    "CNA",
+    "educación-superior"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.13.1",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
