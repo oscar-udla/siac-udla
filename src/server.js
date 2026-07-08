@@ -12,8 +12,13 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const cookieParser = require('cookie-parser');
+
+// Importar middleware de autenticación
+const { requireAuth } = require('./middleware/auth');
 
 // Importar rutas de la API
+const authRoutes = require('./routes/auth');
 const planesRoutes = require('./routes/planes');
 const evidenciasRoutes = require('./routes/evidencias');
 const dashboardRoutes = require('./routes/dashboard');
@@ -27,14 +32,18 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());                                  // Permitir peticiones cross-origin
 app.use(express.json());                          // Parsear cuerpos JSON
 app.use(express.urlencoded({ extended: true }));  // Parsear formularios URL-encoded
+app.use(cookieParser());                          // Parsear cookies (para JWT)
 app.use(express.static(path.join(__dirname, '..', 'public'))); // Archivos estáticos
 
-// ─── Montaje de rutas de la API ─────────────────────────────────────
-app.use('/api/planes', planesRoutes);
-app.use('/api/evidencias', evidenciasRoutes);
-app.use('/api/dashboard', dashboardRoutes);
-app.use('/api/notificaciones', notificacionesRoutes);
-app.use('/api/usuarios', usuariosRoutes);
+// ─── Rutas públicas (sin autenticación) ─────────────────────────────
+app.use('/api/auth', authRoutes);
+
+// ─── Montaje de rutas de la API (protegidas) ────────────────────────
+app.use('/api/planes', requireAuth, planesRoutes);
+app.use('/api/evidencias', requireAuth, evidenciasRoutes);
+app.use('/api/dashboard', requireAuth, dashboardRoutes);
+app.use('/api/notificaciones', requireAuth, notificacionesRoutes);
+app.use('/api/usuarios', requireAuth, usuariosRoutes);
 
 // ─── Ruta raíz de salud ─────────────────────────────────────────────
 app.get('/api', (req, res) => {
@@ -43,12 +52,16 @@ app.get('/api', (req, res) => {
     version: '1.0.0',
     descripcion: 'Sistema Interno de Aseguramiento de la Calidad - Educación Superior Técnico Profesional',
     endpoints: [
-      'GET /api/planes',
-      'GET /api/evidencias',
-      'GET /api/dashboard/kpis',
-      'GET /api/dashboard/resumen',
-      'GET /api/notificaciones',
-      'GET /api/usuarios',
+      'POST /api/auth/register',
+      'POST /api/auth/login',
+      'POST /api/auth/logout',
+      'GET  /api/auth/me',
+      'GET  /api/planes',
+      'GET  /api/evidencias',
+      'GET  /api/dashboard/kpis',
+      'GET  /api/dashboard/resumen',
+      'GET  /api/notificaciones',
+      'GET  /api/usuarios',
     ],
   });
 });
@@ -79,4 +92,5 @@ app.use((err, req, res, _next) => {
 app.listen(PORT, () => {
   console.log(`🚀 SIAC-ESTP corriendo en http://localhost:${PORT}`);
   console.log(`📋 API disponible en http://localhost:${PORT}/api`);
+  console.log(`🔐 Login disponible en http://localhost:${PORT}/login.html`);
 });

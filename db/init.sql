@@ -16,6 +16,7 @@ CREATE TABLE usuarios (
     id SERIAL PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     email VARCHAR(150) UNIQUE NOT NULL,
+    password_hash VARCHAR(255),
     rol VARCHAR(50) NOT NULL CHECK (rol IN (
         'Analista Institucional',
         'Jefe de Carrera',
@@ -140,14 +141,14 @@ CREATE TABLE notificaciones (
 -- ─────────────────────────────────────────────────────────────────────
 -- Usuarios: uno por cada rol + duplicados para roles frecuentes
 -- ─────────────────────────────────────────────────────────────────────
-INSERT INTO usuarios (nombre, email, rol) VALUES
-('María González', 'maria.gonzalez@instituto.cl', 'Analista Institucional'),
-('Carlos Mendoza', 'carlos.mendoza@instituto.cl', 'Jefe de Carrera'),
-('Patricia Soto', 'patricia.soto@instituto.cl', 'Evaluador Comité'),
-('Roberto Díaz', 'roberto.diaz@instituto.cl', 'Rector'),
-('Andrea Muñoz', 'andrea.munoz@instituto.cl', 'Director Académico'),
-('Felipe Rojas', 'felipe.rojas@instituto.cl', 'Jefe de Carrera'),
-('Claudia Vargas', 'claudia.vargas@instituto.cl', 'Evaluador Comité');
+INSERT INTO usuarios (nombre, email, password_hash, rol) VALUES
+('María González', 'maria.gonzalez@instituto.cl', '$2b$10$0ADJxx6sXmX06fWXnHdm5utjAulU3Ak9X3USHnx.PMGiQhtEIWXB.', 'Analista Institucional'),
+('Carlos Mendoza', 'carlos.mendoza@instituto.cl', '$2b$10$0ADJxx6sXmX06fWXnHdm5utjAulU3Ak9X3USHnx.PMGiQhtEIWXB.', 'Jefe de Carrera'),
+('Patricia Soto', 'patricia.soto@instituto.cl', '$2b$10$0ADJxx6sXmX06fWXnHdm5utjAulU3Ak9X3USHnx.PMGiQhtEIWXB.', 'Evaluador Comité'),
+('Roberto Díaz', 'roberto.diaz@instituto.cl', '$2b$10$0ADJxx6sXmX06fWXnHdm5utjAulU3Ak9X3USHnx.PMGiQhtEIWXB.', 'Rector'),
+('Andrea Muñoz', 'andrea.munoz@instituto.cl', '$2b$10$0ADJxx6sXmX06fWXnHdm5utjAulU3Ak9X3USHnx.PMGiQhtEIWXB.', 'Director Académico'),
+('Felipe Rojas', 'felipe.rojas@instituto.cl', '$2b$10$0ADJxx6sXmX06fWXnHdm5utjAulU3Ak9X3USHnx.PMGiQhtEIWXB.', 'Jefe de Carrera'),
+('Claudia Vargas', 'claudia.vargas@instituto.cl', '$2b$10$0ADJxx6sXmX06fWXnHdm5utjAulU3Ak9X3USHnx.PMGiQhtEIWXB.', 'Evaluador Comité');
 
 -- ─────────────────────────────────────────────────────────────────────
 -- Planes de mejora: variedad de estados y fechas para pruebas

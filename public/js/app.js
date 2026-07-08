@@ -238,6 +238,9 @@ function animateCounter(element, target, suffix = '', duration = 800) {
 
 /* ── Inicialización al cargar el DOM ─────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
+  // ── Verificar sesión (redirigir al login si no autenticado) ──
+  checkSession();
+
   // Resaltar link activo del sidebar según la página actual
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
   const sidebarLinks = document.querySelectorAll('.sidebar__link');
@@ -274,3 +277,75 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
+
+/**
+ * Verifica si el usuario tiene una sesión activa.
+ * Si no, redirige a login.html.
+ * Si sí, muestra los datos del usuario en el sidebar.
+ */
+async function checkSession() {
+  // No verificar sesión en la página de login
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  if (currentPage === 'login.html') return;
+
+  try {
+    const response = await fetch('/api/auth/me');
+
+    if (!response.ok) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    const user = await response.json();
+    renderUserIndicator(user);
+  } catch (err) {
+    console.error('[checkSession] Error:', err);
+    window.location.href = 'login.html';
+  }
+}
+
+/**
+ * Renderiza el indicador de usuario logueado en el sidebar footer.
+ */
+function renderUserIndicator(user) {
+  const sidebarFooter = document.querySelector('.sidebar__footer');
+  if (!sidebarFooter) return;
+
+  // Obtener iniciales del nombre
+  const initials = user.nombre
+    .split(' ')
+    .map(n => n.charAt(0))
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+
+  sidebarFooter.innerHTML = `
+    <div class="sidebar__user">
+      <div class="sidebar__user-avatar">${initials}</div>
+      <div class="sidebar__user-info">
+        <div class="sidebar__user-name">${user.nombre}</div>
+        <div class="sidebar__user-role">${user.rol}</div>
+      </div>
+      <button class="sidebar__logout-btn" id="btn-logout" title="Cerrar Sesión">🚪</button>
+    </div>
+  `;
+
+  // Manejar logout
+  const logoutBtn = document.getElementById('btn-logout');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', handleLogout);
+  }
+}
+
+/**
+ * Cierra la sesión del usuario.
+ */
+async function handleLogout() {
+  try {
+    await fetch('/api/auth/logout', { method: 'POST' });
+  } catch {
+    // Ignorar errores de red, limpiar de todas formas
+  }
+  window.location.href = 'login.html';
+}
+

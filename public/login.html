@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Acceso al Sistema Interno de Aseguramiento de la Calidad - Educación Superior Técnico Profesional" />
+  <title>Acceso — SIAC ESTP</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="login-page">
+
+  <div class="login-container">
+    <!-- Panel decorativo izquierdo -->
+    <div class="login-hero">
+      <div class="login-hero__content">
+        <div class="login-hero__logo">
+          <div class="login-hero__logo-icon">SC</div>
+          <div class="login-hero__logo-text">SIAC ESTP</div>
+        </div>
+        <h1 class="login-hero__title">Sistema Interno de Aseguramiento de la Calidad</h1>
+        <p class="login-hero__subtitle">Educación Superior Técnico Profesional</p>
+        <div class="login-hero__features">
+          <div class="login-hero__feature">
+            <span class="login-hero__feature-icon">📊</span>
+            <span>Dashboard de indicadores en tiempo real</span>
+          </div>
+          <div class="login-hero__feature">
+            <span class="login-hero__feature-icon">📋</span>
+            <span>Gestión de planes de mejora</span>
+          </div>
+          <div class="login-hero__feature">
+            <span class="login-hero__feature-icon">📁</span>
+            <span>Repositorio de evidencias CNA</span>
+          </div>
+          <div class="login-hero__feature">
+            <span class="login-hero__feature-icon">🔔</span>
+            <span>Notificaciones y alertas automáticas</span>
+          </div>
+        </div>
+      </div>
+      <div class="login-hero__footer">
+        <span>SIAC ESTP v1.0 — Todos los derechos reservados</span>
+      </div>
+    </div>
+
+    <!-- Panel de formulario -->
+    <div class="login-form-panel">
+      <div class="login-form-wrapper">
+        <!-- Logo móvil (visible solo en pantallas pequeñas) -->
+        <div class="login-mobile-logo">
+          <div class="login-hero__logo-icon">SC</div>
+          <span>SIAC ESTP</span>
+        </div>
+
+        <!-- Tabs de navegación -->
+        <div class="login-tabs" id="login-tabs">
+          <button class="login-tab active" data-tab="login" id="tab-login">Iniciar Sesión</button>
+          <button class="login-tab" data-tab="register" id="tab-register">Crear Cuenta</button>
+          <div class="login-tab__indicator" id="tab-indicator"></div>
+        </div>
+
+        <!-- Formulario de Login -->
+        <form class="login-form" id="form-login">
+          <div class="login-form__header">
+            <h2 class="login-form__title">Bienvenido de vuelta</h2>
+            <p class="login-form__desc">Ingresa tus credenciales para acceder al sistema</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-email">Correo Electrónico</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">✉️</span>
+              <input
+                type="email"
+                class="form-control form-control--icon"
+                id="login-email"
+                placeholder="nombre@instituto.cl"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Contraseña</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">🔒</span>
+              <input
+                type="password"
+                class="form-control form-control--icon"
+                id="login-password"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="input-toggle-password" id="toggle-login-password" aria-label="Mostrar contraseña">
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <div class="login-form__error hidden" id="login-error"></div>
+
+          <button type="submit" class="btn btn--primary btn--full" id="btn-login">
+            <span class="btn__text">Iniciar Sesión</span>
+            <span class="btn__spinner hidden" id="login-spinner"></span>
+          </button>
+
+          <p class="login-form__hint">
+            ¿No tienes cuenta? <a href="#" id="link-to-register">Regístrate aquí</a>
+          </p>
+        </form>
+
+        <!-- Formulario de Registro -->
+        <form class="login-form hidden" id="form-register">
+          <div class="login-form__header">
+            <h2 class="login-form__title">Crear cuenta nueva</h2>
+            <p class="login-form__desc">Completa los datos para registrarte en el sistema</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-nombre">Nombre Completo</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">👤</span>
+              <input
+                type="text"
+                class="form-control form-control--icon"
+                id="reg-nombre"
+                placeholder="Ej: Juan Pérez"
+                autocomplete="name"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Correo Electrónico</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">✉️</span>
+              <input
+                type="email"
+                class="form-control form-control--icon"
+                id="reg-email"
+                placeholder="nombre@instituto.cl"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Contraseña</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">🔒</span>
+              <input
+                type="password"
+                class="form-control form-control--icon"
+                id="reg-password"
+                placeholder="Mínimo 6 caracteres"
+                autocomplete="new-password"
+                minlength="6"
+                required
+              />
+              <button type="button" class="input-toggle-password" id="toggle-reg-password" aria-label="Mostrar contraseña">
+                👁️
+              </button>
+            </div>
+            <div class="password-strength" id="password-strength">
+              <div class="password-strength__bar" id="password-bar"></div>
+            </div>
+            <span class="password-strength__label" id="password-label"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-rol">Rol Institucional</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">🏛️</span>
+              <select class="form-control form-control--icon" id="reg-rol" required>
+                <option value="">Seleccione su rol…</option>
+                <option value="Analista Institucional">Analista Institucional</option>
+                <option value="Jefe de Carrera">Jefe de Carrera</option>
+                <option value="Evaluador Comité">Evaluador Comité</option>
+                <option value="Rector">Rector</option>
+                <option value="Director Académico">Director Académico</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="login-form__error hidden" id="register-error"></div>
+
+          <button type="submit" class="btn btn--primary btn--full" id="btn-register">
+            <span class="btn__text">Crear Cuenta</span>
+            <span class="btn__spinner hidden" id="register-spinner"></span>
+          </button>
+
+          <p class="login-form__hint">
+            ¿Ya tienes cuenta? <a href="#" id="link-to-login">Inicia sesión aquí</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
